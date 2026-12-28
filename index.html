@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cult of the Lamb 100%</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#17100f;--panel:#241817;--panel2:#33211f;--line:#51332f;--ink:#f6ebdd;--dim:#bfa89a;--red:#ff6a5c;--gold:#f0bf62;--ok:#8fd08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#100b0a;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+h1{font-size:19px;margin:0}
+h2{font-size:21px;line-height:1.2;margin:28px 0 10px}
+h2 small{font-size:14px;font-weight:400;color:var(--dim);margin-left:8px}
+nav,.pick{display:flex;gap:4px;flex-wrap:wrap}
+.pick{margin-top:14px}
+button{font:inherit;color:var(--dim);background:none;border:1px solid transparent;border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover{color:var(--ink)}
+button[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.who{margin-left:auto;display:flex;gap:4px 18px;flex-wrap:wrap}
+.num,.who b{font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}.ok{color:var(--ok)}.no{color:var(--red)}.gold{color:var(--gold)}
+main{padding:2px 18px 60px;max-width:1500px;margin:auto}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));align-items:start}
+.card,.box{background:var(--panel);border-radius:10px;padding:13px 15px}
+.box{margin-top:12px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top img{width:46px;height:46px;border-radius:6px;flex:none}
+h3{margin:0;font-size:16px;line-height:1.3}
+.card p,.box p{margin:9px 0 0}
+.warn{border-radius:7px;padding:7px 10px;background:#46201c;color:#ffd5cb;font-size:14px}
+.p{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;margin-top:7px;font-size:14px}
+.p span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}
+.bar{height:8px;border-radius:4px;background:#0f0908;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{font-size:13px;padding:2px 9px;border-radius:12px;background:#46351b;color:#ffdf9f}
+.chip.todo{background:none;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
+.chip.got{background:#203a22;color:#aee0a8}
+.link{padding:0;color:var(--gold);text-decoration:underline;margin-top:8px}
+.done{display:flex;flex-wrap:wrap;gap:6px}
+.done img{width:42px;height:42px;border-radius:6px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:10px;padding:4px 14px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 14px 7px 0;vertical-align:top}
+th{color:var(--dim);font-weight:400}
+tr+tr td{border-top:1px solid var(--line)}
+tr.got td{color:var(--dim)}
+td.t{width:90px;white-space:nowrap}
+@media(max-width:700px){.who{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cult of the Lamb 100%</h1>
+  <nav id="tabs"><button data-t="ach">Achievements</button><button data-t="plan">What to do in order</button><button data-t="list">Checklists</button></nav>
+  <div class="who" id="who"></div>
+</header>
+<main id="main"><p class="dim">Waiting for the game. Start Cult of the Lamb from Steam and this page fills itself in.</p></main>
+<script>
+{
+const ACH = {"FIRST_FOLLOWER":["First Follower","The first devotee to the Cult of the Lamb.","f42d9991342c1ad552580665629f0a56e42db8df.jpg","1eab329275f7ac18813792794dacac42b049bbf8.jpg"],"DEAL_WITH_THE_DEVIL":["Deal with the Devil","A deal that cannot be undone.","2dbf17730176308899dc53f390b314b1068e5072.jpg","45f4ba70e3023b21a0d82ef5788c8426d455382a.jpg"],"DELIVER_FIRST_SERMON":["Preacher of Truth","Let the Word be known.","e28a001e4179901f160c604c4e51531b8c495643.jpg","9b5c01485aa24dec22e221452b3762d4ba9708fe.jpg"],"FIRST_DEATH":["The First Death","Salvation awaits the fallen soul.","b63c460756680b5610c3956351de1054c4d8ea6c.jpg","46e00f2de205e3ee04b5c7833967d37050ed7652.jpg"],"KILL_FIRST_BOSS":["Death to Non-Believers","Defeat the first mini-boss.","a6d8d17e3af703e0f11c2165daefb48f2fe5047a.jpg","a423a1f6cab0af54105ae28eb305c81ecd0b6476.jpg"],"GAIN_FIVE_FOLLOWERS":["The Flock Grows","Gain 5 Followers.","513131d70c9817747b501ca9e9df791b93f09ddd.jpg","7a2f959a93a7b711fd403d18d432f1f75b8f63fb.jpg"],"TEN_FOLLOWERS":["Flock of Many","Gain 10 Followers.","291aaea0b07a1f02e061c2775921619a814a785f.jpg","5947a085dd636e4218c2a3b4f70ba097f63ab3fd.jpg"],"TWENTY_FOLLOWERS":["Flock of All","Gain 20 Followers.","780f084c984bca3ac19fb6ae58bc471914fc45fc.jpg","02b843ab72956dc9e91c346758516d6f1c893ef1.jpg"],"KILL_BOSS_1":["See No Evil","Defeat Leshy.","23203067529a6982e704df846fda9bc9aa23fd49.jpg","a9ee7a43437510714fcdcabd940cdb9a14e4049e.jpg"],"KILL_BOSS_2":["Speak No Evil","Defeat Heket.","5b35394fe8403a8970b0d8e930b94a97ddc51c31.jpg","146b7e296f4ab95f2d2e9fce4980030c791e9061.jpg"],"KILL_BOSS_3":["Hear No Evil","Defeat Kallamar.","98310a414e825e45ab899c4cbdbd95d9afabedb0.jpg","bc8ce7aa4bc3da0cdf8d1a10f43dac335cf353ef.jpg"],"KILL_BOSS_4":["Think No Evil","Defeat Shamura.","3a4d636425f56c07c4bd2557f75e148a00585cc5.jpg","d6cb020a9a0bdffdb2504d676131291ddb944809.jpg"],"KILL_BOSS_5":["Do No Evil","Defeat the One Who Waits.","5cd2c5cc8f657cb8e1867d0b99ce7f9c661d847f.jpg","514f9e39ab7a553f1711f2836f09045e9413935a.jpg"],"TAKE_CONFESSION":["Keeper of Secrets","Take confession.","38730e713a53e011d98289417dc4ecd4786ee64d.jpg","33c11cfd79b5f2f2f6657f0673161154a9e04cd3.jpg"],"FIND_ALL_LOCATIONS":["Leader of the Crusade","Find all 5 locations.","ee5d685cd6d1998e5d7e0f019f6471e4e18dd286.jpg","95185b96df2f04ecd0c50ad71c92d46bc53aac04.jpg"],"FIX_LIGHTHOUSE":["Bringer of Light","Reignite the lighthouse.","0f905b178fb7c60c63c969a2508d3bafca47e52d.jpg","333ab450cd3e0f6e6ab172ee3de6ff51c942dd34.jpg"],"FISH_ALL_TYPES":["Teach a Lamb to Fish","Catch 1 of every fish.","7f469c3cd6d01ee049b8f15c891a9a4ea82bf7f5.jpg","312efc23b41ec55ed462f42939aca3428cc8497e.jpg"],"FIRST_RITUAL":["Crosser of Thresholds","A new world awaits.","aeda9967eee20e8f7c17070e49c9661482516eb9.jpg","ebae2fbaf7b48166c8b118b5eeac5640d7d70aff.jpg"],"FIRST_SACRIFICE":["Sacrificial Beast","Sacrifice a Follower.","c738b6127c33a163bbd6de16ea3b89d4118dec64.jpg","41a2b14038a6b7818e8117d65077c74d94b0d9aa.jpg"],"ALL_WEAPONS_UNLOCKED":["Weapons of Plenty","Unlock all weapons.","7bbf1013416d86cf7f2f9c998e6cd1436a762e24.jpg","71ff93bd0541a2b39f580424f980b7b0bd20c15f.jpg"],"ALL_CURSES_UNLOCKED":["Curses of Plenty","Unlock all curses.","ecb04c91e3aec8f7dc6edc6ab0381f436f4f6ab4.jpg","f2fe5452479b25584057aa51592b162c2b99d7a0.jpg"],"FULLY_UPGRADED_SHRINE":["Devotion","Fully Upgrade Cult.","712d0f3ea17b370ae43de1756474019758c356fe.jpg","c218bfb056b56a7bd457a26fb27f7b6646a8732e.jpg"],"UNLOCK_TUNIC":["Transform","Unlock a new fleece.","ae09a3d22dace2ad9fd880a61c8078f2b616e69f.jpg","654cdbabb980327cdb03039114fa9e0dd7ecf1a6.jpg"],"FEED_FOLLOWER_MEAT":["Cannibal","Cook a Follower meat meal.","67aa606b042df7b2da353e4edcdd7a5d05998418.jpg","10acb9190327c2cf2e1fb7371a8514767a4d28dc.jpg"],"UPGRADE_ALL_SERMONS":["Gospel","Unlock all doctrines.","6169391bf7387a8518c31a87b8c1831a6b830fc4.jpg","0c8054bebe90a473709a5f41d42281547a1e591a.jpg"],"WIN_KNUCKLEBONES":["Game of Chance","Win a game of Knucklebones.","3d171cd406ad8c37d53d8bec0b398d96fd6dcb13.jpg","7569067926af50c5d1fcf9d923d9460788f6c10f.jpg"],"KILL_BOSS_1_NODAMAGE":["Order","Beat Leshy without taking damage.","e98c81d51257dbafcf89f1d4f5113182f9d115d3.jpg","c1f2cc4b8463506e07fd2bdbfddc8a7f60442f9e.jpg"],"KILL_BOSS_2_NODAMAGE":["Sate","Beat Heket without taking damage.","c95db042dd1f80fb88c58f80b98b056ced4dabfa.jpg","fa840fe34fe5c632fbe788bf974e88ad6cf4c547.jpg"],"KILL_BOSS_3_NODAMAGE":["Cure","Beat Kallamar without taking damage.","356262c6b0f614156400b88e369dd47ee011c62e.jpg","5ccca6d417773e9ba8377bf9f52ba8510ab6bb6f.jpg"],"KILL_BOSS_4_NODAMAGE":["Peace","Beat Shamura without taking damage.","729290888bfac1d26fc9628f2a59fe4c2c689838.jpg","e856e77d0f8e570edfacc5a96ef04e20097b88e2.jpg"],"ALL_SKINS_UNLOCKED":["Full Flock","Unlock all Follower Skins.","86b4ad49910fa939fd6d8fd964af8b57dad456f6.jpg","77a6507e8dd094451e26b1793a1cc0f982598f5f.jpg"],"ALL_TAROTS_UNLOCKED":["Full Deck","Unlock all tarot cards.","c5cd3039720c48de60ddd7d480a092ad81e059b5.jpg","1f287b99d6f0ad02cc2e6e3b57ffcc06680dada5.jpg"],"SACRIFICE_FOLLOWERS":["Weigher of Souls","Sacrifice 10 Followers.","45168232968fa6e86fdeb0a9e4b54d03cadd1597.jpg","60caa74dd5bd3ef80f8a8a4b77ac9c394eb7416d.jpg"],"666_GOLD":["Hoarder of Wealth","Have 666 gold coins.","0b5de5bc2327c1a9771a2aba0654c950d8c80b77.jpg","cfa35deada2e8bd6dac02b46988c3e02e1193478.jpg"],"UNLOCK_ALL_TUNICS":["Transmute","Unlock all fleeces.","cd1f54b46bb1ef276f19ffa29feab9ad9f7c086e.jpg","d1c39d62dadb72837c99d93d9b3f864ba2d76570.jpg"],"WIN_KNUCKLEBONES_ALL":["Master of Chance","Defeat all opponents in Knucklebones.","ade07616233aefb60017c403037ee13e1e236e6f.jpg","187ae5ea4599c37c0f7f61648b909962e6f9b7ea.jpg"],"GODHOOD":["Godhood","No longer a servant, no less than a God.","d193eedc37432162a1b80049c173fc8717957d5d.jpg","5119db21f495e4ba48d340f462b18d0930ba6fbb.jpg"],"ALL_RELICS_UNLOCKED":["Relics of the Old Faith","Collect all Relics.","7422a9bb96b41e05e2c1cf893f16fc2ec39686ed.jpg","3d2a5a0f9ebc03b5f44ed7b06f9a85bff20ecff4.jpg"],"BEAT_UP_MIDAS":["Shake Down","Get your Gold back from Midas.","e1fa24be77be48a94d581182fe7195c143bd05f1.jpg","a7c092541b232c98a7c3e9954da446764fb5d951.jpg"],"RETURN_BAAL_AYM":["True Love Found","Reunite Aym and Baal with Forneus.","adc482eeedb1218859bcc16c49ac7a5dea6742b4.jpg","4489208a1ac5afb3693f0c777acd74467c705d97.jpg"],"COMPLETE_CHALLENGE_ROW":["Slayer of Souls","Complete a row in Purgatory.","90b1c2cacb3429bddd5e798e2a6fce2980db4598.jpg","edae0a71373f8f5ff5f44888f5fbfc73db40455e.jpg"],"ALL_LEADER_FOLLOWERS":["Leader of Leaders","Indoctrinate all five Bishops into your Cult.","562450a4c886fb7e870505fe93edc4e188330235.jpg","30a34cff907b20fb96c1c9ab3cb4cffd78e3405d.jpg"],"ALL_LORE":["Holder of History","Unlock all lore.","b05543175e57a75fabfbf663936b3f8cf06d74c7.jpg","55365c8842073e60e6c2b6f530bbdfe2953eb4a0.jpg"],"ALL_OUTFITS":["Setter of Trends","Unlock all outfits.","0e47b9ae5454678d04c52ea616e5f6b7f09e6720.jpg","631d6d7a6d6fe8bcd1fb3483181a0046a38e8ffb.jpg"],"DISCIPLES_5":["Apostles","Have 12 Disciples.","8ca4a472e2ba7d378020c0f9fde0902ea0da1220.jpg","60a31b58a082b6c6035aef0269104605bb217604.jpg"],"FULLY_UPGRADE_RANKING":["Aesthetics of the Lamb","Completely Upgrade the Temple.","5b0721e53907e36e25efd61594950b30f590a4bf.jpg","0d218255fbc1de26035015833e882e9edcb2afa2.jpg"],"SOZO_QUEST":["Regenerate","Help Sozo.","af9334ae8c918c8cc7953f11d4294f8f11758667.jpg","784beadd3c62071e990f13702c149dcfe7bdf3cb.jpg"],"MATING_5":["Propagate the Flock","Hatch 5 eggs.","dec5b7c5b61209dd704252700f05844f1d9fcc15.jpg","c51d7ff6e48e03798bc119312136eedc3532cbe8.jpg"],"ALL_LEGENDARY_WEAPONS":["Maker of Legends","Restore all Legendary Weapons","f405c662911792b9995ec0fe32447f576904eab9.jpg","8c65e1478d597cc11dd81518da3d2cb2667fc1c9.jpg"],"RATAU_END":["The Prodigal Child","Inherit Ratau\u0027s legacy","4ef002a7c3ea039654b5c9b200634071e7e4f4b8.jpg","5bfd79eb5a12abcc6b1ca7f3acd4e3a94361c81c.jpg"],"INDOCTRINATE_MIDAS":["Eat the Rich","Indoctrinate Midas","a93708a86d5e68800d7183d4a462d6bf91c92b04.jpg","8245d1d4230412bd4ca40b6d34b0740ed2db2579.jpg"],"ALL_FLOCKADE":["The Complete Collection","Collect all Flockade pieces","f874969592dc4734aa0a87fab07d91a9214ca613.jpg","1aafe572d066435c6821fdc59b40353d72e77a92.jpg"],"WOOLHAVEN_COMPLETE":["Woolhaven Reborn","Complete everything in Woolhaven","a6a5b0cbb3b2bd56b2b8858d09e1968e475cebf7.jpg","bb7e792e2f0c7b906c0cb00a81107b45dd17786c.jpg"],"BEAT_EXECUTIONER":["Swing of the Axe","Defeat the Executioner","0a845c330666b6493ecaa94bfdecca104ea0ca90.jpg","a906dcadd698a3044a4d5acb277b1d2a3a32e1e2.jpg"],"BEAT_WOLF":["Killer Instinct","Defeat Marchosias","6ace8080b7eacdbb92be7f63d99085667abb23cf.jpg","1fe2448cc3054031f072f13495903d1fd9e2ea3f.jpg"],"BEAT_YNGYA":["Rot No More","Defeat Yngya","65a2adb106a5bc1e12be3c362e5fea0cf5f3770b.jpg","f6e579ce77f5e404079e7b2c44ce70ea5be1b411.jpg"],"BEAT_YNGYA_NOATTACK":["Respect Thy Mother","Defeat Yngya without attacking her","ab85b1e9fdd2ab3687e98acf670baf44ab1392fe.jpg","50fae4ff009f271eff0e7b9a13ad152516a8d77a.jpg"]};
+const ICON = 'https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1313140/';
+const GROUPS = [['cult', 'Cult and characters'], ['collect', 'Collections'], ['fight', 'Combat challenges'], ['wool', 'Woolhaven DLC'], ['story', 'Story and early game'], ['last', 'The last one']];
+// g group, t how to, w warning, n [counter, target], f [[flag, label]], l checklist (need = how many of it)
+const A = {
+ FIRST_FOLLOWER:{g:'story',t:'Comes with the tutorial.'},
+ DEAL_WITH_THE_DEVIL:{g:'story',t:'Comes with the opening of the game.'},
+ DELIVER_FIRST_SERMON:{g:'story',t:'Build the Temple and give a sermon at the altar.'},
+ FIRST_RITUAL:{g:'story',t:'Perform any ritual in the Temple. The story sends you to the Bonfire Ritual.'},
+ FIRST_DEATH:{g:'story',t:'Lose a crusade once.'},
+ FIRST_SACRIFICE:{g:'story',t:'The One Who Waits teaches you Sacrifice of the Flesh. Perform it in the Temple.'},
+ KILL_FIRST_BOSS:{g:'story',t:'Beat the first mini-boss in Darkwood.'},
+ KILL_BOSS_1:{g:'story',t:'Leshy, at the end of Darkwood.',f:[['b1','Leshy']]},
+ KILL_BOSS_2:{g:'story',t:'Heket, at the end of Anura.',f:[['b2','Heket']]},
+ KILL_BOSS_3:{g:'story',t:'Kallamar, at the end of Anchordeep.',f:[['b3','Kallamar']]},
+ KILL_BOSS_4:{g:'story',t:'Shamura, at the end of Silk Cradle.',f:[['b4','Shamura']]},
+ KILL_BOSS_5:{g:'story',t:'With all four Bishops dead, go through the middle door, refuse to be sacrificed and beat The One Who Waits. Spare him: he counts towards Leader of Leaders.',f:[['b5','The One Who Waits']]},
+ GAIN_FIVE_FOLLOWERS:{g:'story',t:'5 living followers at the same time.',n:['followers',5]},
+ TEN_FOLLOWERS:{g:'story',t:'10 living followers at the same time.',n:['followers',10]},
+ TWENTY_FOLLOWERS:{g:'story',t:'20 living followers at the same time. It is checked when you recruit someone, so recruit one more if you are already there.',n:['followers',20]},
+ TAKE_CONFESSION:{g:'story',t:'Build a Confession Booth and hear one confession.'},
+ FEED_FOLLOWER_MEAT:{g:'story',t:'Cook a meal made with follower meat and let someone eat it. You get the meat by harvesting a dead follower.'},
+ UNLOCK_TUNIC:{g:'story',t:'Buy your first fleece at the Temple altar with one Holy Talisman.'},
+ WIN_KNUCKLEBONES:{g:'story',t:'Beat anyone at Knucklebones in the Lonely Shack.'},
+ FIX_LIGHTHOUSE:{g:'story',t:'Pilgrim’s Passage: go into the lighthouse and put lumber in the fire. Come back later with 25 crystals for the Axolotl form.',f:[['lighthouse','Lit']]},
+ FIND_ALL_LOCATIONS:{g:'story',t:'Each place opens after you meet someone on a crusade: the Fisherman in Darkwood, the mushroom people in Anura, Plimbo in Anchordeep, and the big golden sign in Silk Cradle.',f:[['p0','Lonely Shack'],['p1','Pilgrim’s Passage'],['p2','Spore Grotto'],['p3','Smuggler’s Sanctuary'],['p4','Midas’ Cave']]},
+
+ FULLY_UPGRADED_SHRINE:{g:'cult',t:'Upgrade the big Shrine in the middle of your camp to its last level with Devotion.',n:['shrine',4]},
+ UPGRADE_ALL_SERMONS:{g:'cult',t:'Four tiers in every doctrine category, the Sin one included. Commandment Stones come from bosses and from levelling up followers. After the story, more stones let you take the choices you skipped.',n:['doctrine',24]},
+ SACRIFICE_FOLLOWERS:{g:'cult',t:'10 sacrifices in total. The ritual counts; use old or troublesome followers.',n:['sacrifices',10]},
+ '666_GOLD':{g:'cult',t:'Hold 666 gold coins or more at once. It is checked when you pick coins up, so if you are already over, pick up one more.',n:['coins',666]},
+ DISCIPLES_5:{g:'cult',t:'Turn 12 followers into disciples. It counts everyone you ever made, so it is fine if some die.',n:['disciples',12]},
+ MATING_5:{g:'cult',t:'Unlock the Mating Tent with Sin and build a Hatchery. Put two followers in, move the egg to the Hatchery and look after it until it hatches. Eggs you crack open do not count.',n:['eggs',5]},
+ FULLY_UPGRADE_RANKING:{g:'cult',t:'Raise the Temple to rank 10 with Sin and gold bars: 61 Sin and 143 gold bars altogether. Start saving Sin early.',n:['temple',10]},
+ SOZO_QUEST:{g:'cult',t:'Finish Sozo’s mushroom quests, then plant the seed he leaves behind and let it grow (use a scarecrow). He joins the cult. Refuse when he asks you to eat Menticide Mushrooms, wait until he dissents, put him in prison, re-educate him and let him out.',f:[['sozo','Sozo cured']]},
+ WIN_KNUCKLEBONES_ALL:{g:'cult',t:'Beat Ratau, Flinky, Klunko & Bop and Shrumy in the Lonely Shack. You meet the other three on crusades, and then they turn up at the table. If Ratau is dead, his win no longer counts against you.',f:[['kr','Ratau'],['k0','Flinky'],['k1','Klunko &amp; Bop'],['k2','Shrumy']]},
+ ALL_LEADER_FOLLOWERS:{g:'cult',t:'After the story, beat the four Bishops again. Each one can then be brought into the cult. The fifth is Narinder: spare him, or get his statue from ??? for a God Tear.',n:['leaders',5],f:[['r1','Leshy again'],['r2','Heket again'],['r3','Kallamar again'],['r4','Shamura again']]},
+ RETURN_BAAL_AYM:{g:'cult',t:'Buy the Light and Dark Necklace from ??? with God Tears. Give each to a follower, then sacrifice both with Sacrifice of the Flesh: they come back as Aym and Baal. Turn them into demons, take them on a crusade and visit Forneus’ shop.',f:[['aym','Aym returned'],['baal','Baal returned']]},
+ BEAT_UP_MIDAS:{g:'cult',t:'Midas turns up on crusades and steals from you. At the third meeting, keep hitting him until he has given everything back, then hit him once more.',w:'Do it before you leave the room. If you miss it, the Woolhaven quest where you catch Midas gives it too.',f:[['midasBeaten','Midas beaten']]},
+ RATAU_END:{g:'cult',t:'Any one of these works. A: after he retires, beat Ratau at Knucklebones and get his cloak. B: once Ratau is dead, trade with the Fox at night for the bloody cloak. C: with Woolhaven, wear Ratau’s cloak to Sariel after fixing the graveyard.',w:'Do not give Ratau to the Fox until you have decided which way you are going.',f:[['ratauDead','Ratau dead']]},
+
+ ALL_WEAPONS_UNLOCKED:{g:'collect',t:'Take the weapon upgrades from sermons until you own the Godly Weapons.',f:[['weapons','Godly Weapons']]},
+ ALL_CURSES_UNLOCKED:{g:'collect',t:'Take the curse upgrades from sermons until you own the third curse pack.',f:[['curses','Third curse pack']]},
+ FISH_ALL_TYPES:{g:'collect',t:'Fish at Pilgrim’s Passage. Leave and come back when the water is empty. The Ritual of Ocean’s Harvest makes rare fish common, and Auto Fish in the accessibility options does the catching for you.',l:'fish',c:'fish',need:9},
+ UNLOCK_ALL_TUNICS:{g:'collect',t:'You need 9 Holy Talismans plus 10 Sin for the Cowboy. The Goat and the first fleece are free.',l:'fleeces',need:12},
+ ALL_TAROTS_UNLOCKED:{g:'collect',t:'61 cards. The co-op and Woolhaven cards are not needed. The game checks again whenever you load your save.',l:'tarot'},
+ ALL_RELICS_UNLOCKED:{g:'collect',t:'57 relics. The co-op and Woolhaven relics are not needed.',w:'Do not wear the Fleece of the Fates until you have met Chemach. Players report it can break her relics for good.',l:'relics'},
+ ALL_SKINS_UNLOCKED:{g:'collect',t:'Paid DLC, event and Woolhaven forms are not needed. Buy the area forms from the shop in each place, and the rest from Forneus.',l:'skins'},
+ ALL_OUTFITS:{g:'collect',t:'Build the Tailor first: the special outfits only drop once you have it. Then buy designs from Berith on crusades and earn the special ones. Paid pack outfits are not needed.',l:'outfits'},
+ ALL_LORE:{g:'collect',t:'10 Ancient Tablets, 3 Lost Messages, the Ripped Note and the Offering to the Owl. The tablets only appear after you beat The One Who Waits.',l:'lore'},
+
+ KILL_BOSS_1_NODAMAGE:{g:'fight',t:'Beat Leshy without being hit. Use the boss tips below.'},
+ KILL_BOSS_2_NODAMAGE:{g:'fight',t:'Beat Heket without being hit.'},
+ KILL_BOSS_3_NODAMAGE:{g:'fight',t:'Beat Kallamar without being hit.'},
+ KILL_BOSS_4_NODAMAGE:{g:'fight',t:'Beat Shamura without being hit.'},
+ COMPLETE_CHALLENGE_ROW:{g:'fight',t:'Purgatory: clear all 6 runs with the same fleece, in one mode. The Fleece of the Berserker with the easier accessibility options is the usual pick.',n:['row',6]},
+
+ BEAT_EXECUTIONER:{g:'wool',t:'Boss of Ewefall.',f:[['exec','Executioner']]},
+ BEAT_WOLF:{g:'wool',t:'Marchosias, the wolf at the end of Ewefall.',f:[['wolf','Marchosias']]},
+ BEAT_YNGYA:{g:'wool',t:'Final boss of Woolhaven, at the end of The Rot.',f:[['yngya','Yngya']]},
+ BEAT_YNGYA_NOATTACK:{g:'wool',t:'Try it on your very first Yngya fight. No weapon, curse, bomb or demon may hurt her: dodge and let her hurt herself. Unlimited HP is allowed, so turn it on.'},
+ INDOCTRINATE_MIDAS:{g:'wool',t:'Find Midas’ skull in Ewefall and hatch it. He grows up, runs off and later steals during a sermon. Bait a Wolf Trap with a gold bar, give another sermon, catch him and re-educate him.',w:'Do not carry The Alchemist tarot card when you meet Midas in Ewefall. Players report the game gets stuck.',f:[['midasQuest','Midas re-educated']]},
+ ALL_LEGENDARY_WEAPONS:{g:'wool',t:'Find the broken weapons and have Rami repair them.',l:'legendary'},
+ ALL_FLOCKADE:{g:'wool',t:'You start with 9 pieces. Your first win over Aniel gives 12, the shopkeepers give 9 and six bets with the lambs give the Shepherds. Save before you bet.',l:'flockade',c:'flockade',need:36},
+ WOOLHAVEN_COMPLETE:{g:'wool',t:'Either fill all 10 flower pots, or finish all 6 job boards and rescue the last ghost.',w:'If you want Yngya’s Fleece, do her quest before you fill the last pot.',n:['pots',10],f:[['jRanch','Baraq: ranching'],['jFlock','Aniel: Flockade'],['jSmith','Rami: weapons'],['jTarot','Koka: tarot'],['jDeco','Chazaq: decorations'],['jGrave','Sariel: graveyard'],['ghost11','Last ghost']]},
+ GODHOOD:{g:'last',t:'Comes by itself once you have every achievement of the base game. The 9 Woolhaven ones are not needed for it.'},
+};
+const WARN = [
+ 'Woolhaven changes your save for good. The game makes a copy of the base-game save first, but it is easiest to finish the base game before you start the DLC.',
+ 'Followers given to a door after the story are gone for good. Never use a Bishop or Narinder.',
+ 'Do not wear the Fleece of the Fates before you have met Chemach for the first time.',
+ 'Hit Midas at the third meeting on crusades until he has nothing left.',
+ 'Do not give Ratau to the Fox before you have beaten him at Knucklebones. The Fox’s questline does need him in the end for the Night Wolf form.',
+ 'Fight Yngya without attacking the first time you meet her.',
+];
+const PLAN = [
+ {t:'1. Play the story',l:['Give a sermon every day and take the weapon and curse upgrades.','Open the five places, light the lighthouse and beat everyone at Knucklebones.','Do the Fisherman, Sozo, Plimbo, Midas and Fox quests: each is worth a Holy Talisman.','After the third Bishop, Sin opens up. Collect it all the time from now on.'],
+  a:['KILL_BOSS_1','KILL_BOSS_2','KILL_BOSS_3','KILL_BOSS_4','KILL_BOSS_5','FIND_ALL_LOCATIONS','FIX_LIGHTHOUSE','FISH_ALL_TYPES','WIN_KNUCKLEBONES_ALL','ALL_WEAPONS_UNLOCKED','ALL_CURSES_UNLOCKED','TWENTY_FOLLOWERS','BEAT_UP_MIDAS']},
+ {t:'2. Grow the cult',l:['Run these side by side while you crusade: Temple ranks, eggs, disciples, outfits, sacrifices.','Get the wedding ritual, confession booth and drinkhouse going early, because several outfits come from using them.'],
+  a:['FULLY_UPGRADED_SHRINE','UPGRADE_ALL_SERMONS','SACRIFICE_FOLLOWERS','666_GOLD','DISCIPLES_5','MATING_5','FULLY_UPGRADE_RANKING','SOZO_QUEST','ALL_OUTFITS']},
+ {t:'3. After the story',l:['Die once on a crusade and touch the goat statue: that opens 18 corrupted cards and relics.','Beat the Bishops again and bring them into the cult. Do their quests for their relics.','In every combat room, hit statues and totems. Some open a hidden room with an Ancient Tablet, one per crusade.','Spend God Tears at ???. Save first and reload if you do not like what you get.'],
+  a:['ALL_LEADER_FOLLOWERS','ALL_LORE','ALL_RELICS_UNLOCKED','ALL_TAROTS_UNLOCKED','ALL_SKINS_UNLOCKED','UNLOCK_ALL_TUNICS','RETURN_BAAL_AYM','RATAU_END']},
+ {t:'4. No-damage Bishops and Purgatory',l:['To fight a Bishop again, break the statue in the first room of the crusade.','Turn on unlimited Fervour in the accessibility options and stay far away with curses. Hounds of Fate and Divine Guardian work well.','The Fleece of the Glass Cannon doubles curse damage. Any hit ends the attempt, so extra health does not help: leave the fight and try again.'],
+  a:['KILL_BOSS_1_NODAMAGE','KILL_BOSS_2_NODAMAGE','KILL_BOSS_3_NODAMAGE','KILL_BOSS_4_NODAMAGE','COMPLETE_CHALLENGE_ROW','GODHOOD']},
+ {t:'5. Woolhaven',l:['Start it by offering 5 mushrooms, 5 crystals, 5 silk and 1 Sin at the four statues.','Take job board quests before you gather things for them: some only count after you accept.','Look for broken weapons on every crusade, and bring them to Rami.'],
+  a:['BEAT_EXECUTIONER','BEAT_WOLF','BEAT_YNGYA_NOATTACK','BEAT_YNGYA','INDOCTRINATE_MIDAS','ALL_LEGENDARY_WEAPONS','ALL_FLOCKADE','WOOLHAVEN_COMPLETE']},
+];
+
+// ---------- where each collectible comes from ----------
+const each = (o, ids, s) => ids.split(' ').forEach(i => o[i.replace(/~/g, ' ')] = s);
+const T = {}, R = {}, F = {}, O = {}, L = {}, C = {}, W = {}, K = {};
+each(T, 'Sun NaturesGift HandsOfRage BombOnDamaged', 'Shop in Pilgrim’s Passage');
+each(T, 'Moon MovementSpeed DamageOnRoll TentacleOnDamaged', 'Shop in Spore Grotto');
+each(T, 'HealChance BombOnRoll GoopOnRoll WalkThroughBlocks', 'Shop in Smuggler’s Sanctuary');
+each(T, 'Skull GoopOnDamaged TheDeal InvincibilityPerRoom', 'Shop in Midas’ Cave');
+each(T, 'AdventureMapFreedom Recycle StrikeBack SurpriseAttack BossHeal Sin ExtraMove ShuffleNode', 'From ??? for a God Tear');
+Object.assign(T, {Hearts2:'Beat Ratau at Knucklebones, or the letters in the Lonely Shack',Hearts3:'Heart room on a crusade: buy it next to Ratoo, 100 coins',Lovers2:'Hold a wedding, or spare the loser of a Ritualistic Fight Pit',PoisonImmune:'Beat Flinky at Knucklebones',BlackSoulAutoRecharge:'Beat Shrumy at Knucklebones',BlackSoulOnDamage:'Beat Klunko & Bop at Knucklebones',NeptunesCurse:'Catch your first fish at Pilgrim’s Passage',Potion:'Forneus’ shop, 50 coins',Arrows:'Buy 3 followers from Helob the spider',ImmuneToTraps:'Next to Monch’s bonfire, 150 coins',MoreRelics:'Chemach’s shop, 200 coins',DecreaseRelicCharge:'Win one of Ratoo’s challenges in a ? room'});
+Object.assign(R, {HeartConversion_Blessed:'Bring Baal back to Forneus',HeartConversion_Dammed:'Bring Aym back to Forneus',DamageOnTouch_Familiar:'Beat Leshy again after the story',IncreaseDamageForDuration:'Beat Heket again after the story',SpawnCombatFollower:'Beat Kallamar again after the story',GungeonBlank:'Beat Shamura again after the story',KillNonBossEnemies:'From Narinder, once all four Bishops in your cult are healed',FillUpFervour:'Fish it up at Pilgrim’s Passage: guaranteed by about 20 catches',ProjectileRing:'Behind the lighthouse, after you get the hint',RandomEnemyIntoCritter:'Catch 10 birds on crusades (after Chemach has given you relics)',RerollWeapon:'Smuggler’s Sanctuary: tickle the big fish',SpawnBlackGoop:'From ??? for a God Tear',UnlimitedFervour:'From ??? for a God Tear',SpawnCombatFollowerFromBodies:'Harvest 5 dead followers for meat'});
+each(R, 'FreezeOnTouch_Familiar PoisonOnTouch_Familiar ShootCurses_Familiar', 'Sermon upgrade for relics');
+const relic = id => R[id] || (/_Blessed$/.test(id) ? 'Sermon upgrade: blessed relics' : /_Dammed$/.test(id) ? 'Sermon upgrade: damned relics' : /_Corrupted$/.test(id) ? 'After the story: die on a crusade, touch the goat statue' : 'From Chemach when you first meet her');
+const AREA = {Dungeon1:['Darkwood','Pilgrim’s Passage'],Dungeon2:['Anura','Spore Grotto'],Dungeon3:['Anchordeep','Smuggler’s Sanctuary'],Dungeon4:['Silk Cradle','Midas’ Cave']};
+Object.assign(F, {Nightwolf:'Finish the Fox’s trades at night, the last one is Ratau',Axolotl:'Relight the lighthouse, come back and give 25 crystals',Starfish:'Midas’ Cave: behind the gold pile right of the sacrifice platform',Fish:'Fish it up at Pilgrim’s Passage',Shrew:'Next to the Lonely Shack',Poop:'Keep cooking bowls of poop',MassiveMonster:'Hit Rakshasa’s giant snail, beat him, build the monster shrine and pray to it at night',Crab:'Catch the little crab at Smuggler’s Sanctuary',Snail:'Kill snails for shells and offer one at the snail statue in all five places',Butterfly:'Catch the glowing fireflies in your camp at night',Worm:'Berith’s shop: smash the things around it',Snake:'Find all 10 Ancient Tablets',Mushroom:'Sozo’s quest: see Regenerate',Squirrel:'Kill squirrels in Darkwood quickly, before they run off','CultLeader 1':'Beat Leshy again after the story','CultLeader 2':'Beat Heket again after the story','CultLeader 3':'Beat Kallamar again after the story','CultLeader 4':'Beat Shamura again after the story','Boss Death Cat':'Spare Narinder, or buy him from ???'});
+each(F, 'Seal Lemur Caterpillar', 'Can come out of an egg: keep breeding');
+each(F, 'Owl Koala Shrimp', 'From ??? for a God Tear');
+each(F, 'Deer Pig Dog Cat Fox', 'Yours from the start');
+const form = x => F[x.id] || (/^Boss/.test(x.id) ? `Beat this mini-boss${AREA[x.g] ? ' in ' + AREA[x.g][0] : ''}` : AREA[x.g] ? `Found in ${AREA[x.g][0]}, or the shop in ${AREA[x.g][1]}` : 'Random on crusades, or from Forneus');
+each(O, 'None Normal_1 Normal_2 Normal_3', 'Comes with the Tailor');
+each(O, 'Normal_4 Normal_5 Normal_6 Normal_7 Normal_8 Normal_9 Normal_10 Normal_11 Normal_12', 'Berith’s shop on crusades, 5 gold bars');
+Object.assign(O, {Naked:'Perform the Rite of Lust 5 times',Robes_Fancy:'Hold 3 weddings',Suit_Fancy:'Hold 3 weddings',Special_1:'Crack 3 eggs open for cooking',Special_2:'Win a fight with a Hathor demon along',Special_3:'Hear 5 confessions',Special_4:'Have your camp cleaned more than 200 times',Special_5:'Absolve sin 5 times',Special_6:'Make more than 15 drinks at the Drinkhouse',Special_7:'Make 25 outfits',Warrior:'Hold 3 Ritualistic Fight Pits'});
+for (let i = 0; i < 10; i++) L[i] = 'After the story: hit statues and totems in combat rooms to open a hidden room. Costs 1 red heart, one per crusade';
+Object.assign(L, {10:'Dig up a grave in the graveyards',11:'Dig up a grave in the graveyards',12:'Dig up a grave in the graveyards',13:'From Haro the owl, or the meat offering room after the story',14:'Behind Monch’s bonfire on a crusade'});
+Object.assign(C, {0:'You start with it',1003:'Free: appears by itself',676:'10 Sin. Needs the Blunderbuss and Sin, both after the third Bishop'});
+each(C, '1 2 3 4 5', '1 Holy Talisman'); each(C, '6 7 8 9', '1 Holy Talisman, after the story');
+Object.assign(W, {Hammer_Legendary:'The Rot, after Rami asks for it',Sword_Legendary:'Break the statue of Marchosias in Ewefall, or of Yngya in The Rot (guides disagree)',Axe_Legendary:'From the Executioner',Blunderbuss_Legendary:'Fish inside the whale at Pilgrim’s Passage in winter',Dagger_Legendary:'Charybdis in The Rot, then Scylla in Ewefall, then trade the Fisherman wool for his rod in winter and go back to Scylla',Gauntlet_Legendary:'In the rock left of the weapons, right before Marchosias',Chain_Legendary:'Finish all 6 job boards'});
+const piece = id => /^(Sword|Shield|Scribe)(Risen|Fallen)?$/.test(id) ? 'You start with it' : /^Shepherd/.test(id) ? 'Win a bet against one of the lambs' : 'Win against Aniel or a shopkeeper';
+const LISTS = {
+ tarot:['Tarot cards', x => T[x.id] || (x.g ? 'After the story: die on a crusade, touch the goat statue' : 'Yours from the start')],
+ relics:['Relics', x => relic(x.id)], skins:['Follower forms', form], outfits:['Outfits', x => O[x.id] || ''], lore:['Lore', x => L[x.id] || ''],
+ fleeces:['Fleeces', x => C[x.id] || ''], fish:['Fish', () => 'Pilgrim’s Passage'], legendary:['Legendary weapons', x => W[x.id] || ''], flockade:['Flockade pieces', x => piece(x.id)],
+};
+const TALISMAN = 'Holy Talismans come in 4 fragments each. Fisherman: bring a crab, lobster, octopus and squid. Sozo: his mushroom quests. Plimbo: the four Witness eyes, and again after the story. Midas’ Cave: give 4 followers. The Fox at night: 4 trades. ???: up to 12 fragments for God Tears.';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const store = (k, d) => { try { return JSON.parse(localStorage.getItem('cotl_' + k)) ?? d; } catch { return d; } };
+const save = (k, v) => localStorage.setItem('cotl_' + k, JSON.stringify(v));
+let S = null, tab = store('tab', 'ach'), who = store('who', 'me'), list = store('list', 'tarot'), missing = store('missing', true), last = '', pageId = null;
+
+const has = (p, k) => !!(p.ach && p.ach[k] === true);
+const cat = l => (S.catalog && S.catalog[l]) || [];
+const owns = (p, l, id) => !!(p.prog && p.prog.own && Array.isArray(p.prog.own[l]) && p.prog.own[l].includes(id));
+const icon = (k, on) => `<img alt="" src="${ICON}${on ? ACH[k][2] : ACH[k][3]}">`;
+const shown = () => { const one = S.players.find(p => who === 'me' ? p.me : p.id === who); return one ? [one] : S.players; };
+
+// [have, need] of whatever the achievement counts, or null
+function count(p, k) {
+  const a = A[k], g = p.prog;
+  if (!g) return null;
+  if (a.c) return [Math.min(+g.n[a.c] || 0, a.need), a.need];
+  if (a.l) { const c = cat(a.l); return c.length ? [c.filter(x => owns(p, a.l, x.id)).length, a.need || c.length] : null; }
+  if (a.n) return [Math.min(+g.n[a.n[0]] || 0, a.n[1]), a.n[1]];
+  return null;
+}
+function row(p, k) {
+  let mid = '<span></span>', end;
+  const c = count(p, k);
+  if (has(p, k)) end = '<b class="ok">Unlocked</b>';
+  else if (!p.ach) end = '<span class="dim">no data yet</span>';
+  else if (c) { mid = `<div class="bar"><i style="width:${c[0] / c[1] * 100}%"></i></div>`; end = `<span class="num">${c[0]} / ${c[1]}</span>`; }
+  else end = '<span class="dim">Not yet</span>';
+  const f = A[k].f && !has(p, k) && p.prog ? `<div class="chips">${A[k].f.map(([id, t]) => `<span class="chip ${p.prog.f[id] ? 'got' : 'todo'}">${t}${p.prog.f[id] ? ' ✓' : ': not yet'}</span>`).join('')}</div>` : '';
+  return `<div class="p"><span>${esc(p.name)}</span>${mid}${end}</div>${f}`;
+}
+const card = (k, ps) => `<div class="card"><div class="top">${icon(k, 0)}<div><h3>${esc(ACH[k][0])}</h3><div class="dim">${esc(ACH[k][1])}</div></div></div>
+ ${ps.map(p => row(p, k)).join('')}<p>${A[k].t}</p>${A[k].w ? `<p class="warn">${A[k].w}</p>` : ''}${A[k].l ? `<button class="link" data-l="${A[k].l}">Show the checklist</button>` : ''}</div>`;
+
+function pick() {
+  const o = [...S.players.map(p => [p.me ? 'me' : p.id, p.name])];
+  if (o.length > 1) o.push(['all', o.length === 2 ? 'Both' : 'Everyone']);
+  const cur = o.some(([v]) => v === who) ? who : 'all';
+  return o.length > 1 ? `<div class="pick" role="group" aria-label="Whose progress">${o.map(([v, n]) => `<button data-who="${esc(v)}" aria-pressed="${v === cur}">${esc(n)}</button>`).join('')}</div>` : '';
+}
+function saveLine(ps) {
+  return ps.map(p => p.prog ? `${esc(p.name)}: save “${esc(p.prog.cult)}”, day ${esc(p.prog.day)}` : p.me ? 'Load your save in the game to fill in the counters and checklists.' : `${esc(p.name)}: counters and checklists appear once you have both had the game open at the same time.`)
+    .map(t => `<div class="dim">${t}</div>`).join('');
+}
+function achTab() {
+  const ps = shown(), keys = Object.keys(A).filter(k => ACH[k]), open = keys.filter(k => ps.some(p => !has(p, k))), done = keys.filter(k => !open.includes(k));
+  const frac = k => Math.max(0, ...ps.filter(p => !has(p, k)).map(p => { const c = count(p, k); return c ? c[0] / c[1] : 0; }));
+  return pick() + `<div style="margin-top:12px">${saveLine(ps)}</div>` + GROUPS.map(([g, t]) => {
+    const ks = open.filter(k => A[k].g === g).sort((a, b) => g === 'story' ? 0 : frac(b) - frac(a));
+    return ks.length ? `<h2>${t}<small>${ks.length} open</small></h2><div class="grid">${ks.map(k => card(k, ps)).join('')}</div>` : '';
+  }).join('') + `<h2>Done<small>${done.length} of ${keys.length}</small></h2><div class="done">${done.map(k => `<span title="${esc(ACH[k][0])}">${icon(k, 1)}</span>`).join('')}</div>`;
+}
+function planTab() {
+  const ps = shown();
+  return pick() + `<h2>Don’t get caught out</h2><div class="box" style="margin:0"><ul style="margin:0">${WARN.map(w => `<li>${w}</li>`).join('')}</ul></div>
+   <h2>A good order</h2>${PLAN.map(r => `<div class="box"><h3>${r.t}</h3><ul>${r.l.map(x => `<li>${x}</li>`).join('')}</ul><div class="chips">${r.a.map(k => { const m = ps.filter(p => !has(p, k)); return `<span class="chip${m.length ? '' : ' got'}">${esc(ACH[k][0])}${!m.length ? ' ✓' : m.length < ps.length ? ': ' + esc(m.map(p => p.name).join(', ')) : ''}</span>`; }).join('')}</div></div>`).join('')}`;
+}
+function listTab() {
+  const ps = shown(), [title, src] = LISTS[list], c = cat(list), all = x => ps.every(p => owns(p, list, x.id));
+  const rows = c.filter(x => !missing || !all(x)), need = Object.values(A).find(a => a.l === list).need;
+  return pick() + `<div class="pick" role="group" aria-label="Checklist">${Object.entries(LISTS).map(([k, v]) => `<button data-l="${k}" aria-pressed="${k === list}">${v[0]}</button>`).join('')}</div>
+   <h2>${title}<small>${ps.map(p => `${esc(p.name)} ${p.prog ? c.filter(x => owns(p, list, x.id)).length : '?'} / ${need || c.length}`).join(', ')}</small></h2>
+   ${list === 'fleeces' ? `<p>${TALISMAN}</p>` : ''}
+   ${!c.length ? '<p class="dim">Load your save in the game once, and the full list appears here.</p>' : `<div class="pick" style="margin:0"><button data-m="1" aria-pressed="${missing}">Missing only</button><button data-m="0" aria-pressed="${!missing}">Show all</button></div>
+   ${rows.length ? `<div class="scroll"><table><tr>${ps.map(p => `<th>${esc(p.name)}</th>`).join('')}<th>Name</th><th>Where from</th></tr>${rows.map(x => `<tr class="${all(x) ? 'got' : ''}">${ps.map(p => `<td class="t">${!p.prog ? '<span class="dim">?</span>' : owns(p, list, x.id) ? '<b class="ok">✓</b>' : '<span class="dim">missing</span>'}</td>`).join('')}<td>${esc(x.name.replace(/^Boss (?!Death)/, 'Mini-boss: '))}</td><td class="dim">${src(x)}</td></tr>`).join('')}</table></div>` : '<p class="ok">Nothing missing here.</p>'}`}`;
+}
+function render() {
+  if (!S || !S.players) return;
+  if (!LISTS[list]) list = 'tarot';
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
+  const n = Object.keys(ACH).length;
+  $('#who').innerHTML = S.players.map(p => `<span>${esc(p.name)} <b>${p.ach ? Object.keys(ACH).filter(k => has(p, k)).length : '?'}/${n}</b>${p.live ? ' <span class="ok">in game</span>' : ''}</span>`).join('') +
+    (S.update ? `<span class="gold">Update: ${esc(S.update)}</span>` : '') + (Date.now() - S.time > 20000 ? '<span class="dim">game closed, last saved progress</span>' : '');
+  const html = tab === 'plan' ? planTab() : tab === 'list' ? listTab() : achTab();
+  if (html !== last) { last = html; $('#main').innerHTML = html; }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.t) save('tab', tab = d.t);
+  if (d.who) save('who', who = d.who);
+  if (d.l) { save('list', list = d.l); save('tab', tab = 'list'); }
+  if (d.m) save('missing', missing = d.m === '1');
+  const moved = d.t || d.l;
+  render();
+  if (moved) scrollTo(0, 0);
+});
+async function poll() {
+  try {
+    const s = await (await fetch('/api/state', {cache: 'no-store'})).json();
+    if (s.players) { if (pageId && s.page && s.page !== pageId) return location.reload(); pageId = s.page || pageId; S = s; }
+  } catch { /* game closed: keep the last picture */ }
+  render();
+  setTimeout(poll, 1000);
+}
+poll();
+}
+</script>
+</body>
+</html>
